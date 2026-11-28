@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 Calendar & Print Catalogue</title>
+  <meta
+    name="description"
+    content="Browse the 2027 Calendar & Print Catalogue by section, search design codes, add designs to your cart, and send orders directly on WhatsApp."
+  />
+  <meta property="og:title" content="Art That Inspires • 2027 Calendar & Print Catalogue" />
+  <meta
+    property="og:description"
+    content="Explore Jumbo, Golden Metallic, Crystal Diamond, Table Calendars, Diaries, and Gift Sets in our 2027 Catalogue."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Art That Inspires • 2027 Calendar & Print Catalogue" />
+  <meta
+    name="twitter:description"
+    content="Browse the 2027 Calendar & Print Catalogue and enquire directly on WhatsApp."
+  />
+  <link
+    id="site-favicon"
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Crect x='12' y='16' width='40' height='36' rx='6' fill='%23f8f9fb'/%3E%3Crect x='12' y='16' width='40' height='11' rx='6' fill='%231e293b'/%3E%3Ccircle cx='22' cy='14' r='3.5' fill='%23e2e7f0'/%3E%3Ccircle cx='42' cy='14' r='3.5' fill='%23e2e7f0'/%3E%3Crect x='19' y='33' width='8' height='7' rx='1.5' fill='%231d4ed8'/%3E%3Crect x='30' y='33' width='8' height='7' rx='1.5' fill='%2364748b'/%3E%3Crect x='19' y='43' width='8' height='5' rx='1.5' fill='%2364748b'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="left-group">
+        <button type="button" class="sections-toggle-btn" id="open-sections-btn" aria-label="Open Sections Menu">
+          ☰ Sections
+        </button>
+        <a href="#top" class="brand" id="brand-home-link">
+          <span class="brand-title" id="shop-name">Art That Inspires • 2027</span>
+          <span class="brand-sub" id="shop-tagline">2027 Calendar Catalogue</span>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" id="desktop-category-nav" aria-label="Catalogue Sections"></nav>
+
+      <button type="button" class="cart-pill" id="open-cart-btn" aria-label="Open Cart">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span>Cart (<span id="cart-count">0</span>)</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container main-content" id="top">
+    <section class="toolbar">
+      <div class="section-heading-row">
+        <h1 id="active-section-title">Jumbo Calendars</h1>
+        <span id="active-section-meta"></span>
+      </div>
+      <div class="search-box">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search design code or section..."
+          autocomplete="off"
+        />
+        <button type="button" id="clear-search-btn" class="btn-ghost">Clear</button>
+      </div>
+    </section>
+
+    <section class="cards-grid" id="catalogue-grid"></section>
+
+    <section class="wedding-strip">
+      <div>
+        <h2>Calendars & Custom Invitations</h2>
+        <p>Need custom calendars, wedding cards, digital invites, or bulk orders? Send a direct enquiry on WhatsApp.</p>
+      </div>
+      <button type="button" class="btn-dark" id="calendar-enquiry-btn">
+        Send Enquiry
+      </button>
+    </section>
+  </main>
+
+  <div class="backdrop" id="ui-backdrop" hidden></div>
+
+  <!-- Mobile / Tablet Sections Drawer -->
+  <aside class="sections-drawer" id="sections-drawer" aria-label="Catalogue Sections Menu" hidden>
+    <div class="panel-header">
+      <h2>Catalogue Sections</h2>
+      <button type="button" class="btn-icon" id="close-sections-btn" aria-label="Close Sections Menu">✕</button>
+    </div>
+    <div class="sections-drawer-body" id="mobile-sections-list"></div>
+  </aside>
+
+  <!-- Cart Drawer -->
+  <aside class="cart-panel" id="cart-panel" aria-label="Selected Designs Cart" hidden>
+    <div class="panel-header">
+      <h2>Your Selected Designs</h2>
+      <button type="button" class="btn-icon" id="close-cart-btn" aria-label="Close Cart">✕</button>
+    </div>
+
+    <div class="panel-body" id="cart-items-list"></div>
+
+    <form class="panel-footer" id="whatsapp-order-form">
+      <div class="input-group">
+        <label for="cust-name">Name *</label>
+        <input type="text" id="cust-name" placeholder="Enter your name" required />
+      </div>
+      <div class="input-group">
+        <label for="cust-phone">Mobile Number *</label>
+        <input type="tel" id="cust-phone" placeholder="10-digit mobile number" pattern="[0-9+\-\s]{10,15}" required />
+      </div>
+      <div class="input-group">
+        <label for="cust-address">Address *</label>
+        <input type="text" id="cust-address" placeholder="Shop name, street, city, or delivery address" required />
+      </div>
+      <button type="submit" class="btn-whatsapp">Proceed to WhatsApp</button>
+    </form>
+  </aside>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
